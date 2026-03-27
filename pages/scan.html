@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identify Plant — Virtual Hub for Medicinal Plants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    body { background: var(--ink); }
+
+    /* ── Page Layout ── */
+    .scan-page { min-height: 100vh; padding-bottom: 80px; }
+
+    /* ── Hero ── */
+    .scan-hero {
+      padding: 130px 0 50px;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(26,61,36,0.35), transparent 70%);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 60px;
+    }
+    .scan-hero__eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 18px; border-radius: 999px;
+      background: rgba(74,158,99,0.1);
+      border: 1px solid rgba(74,158,99,0.25);
+      font-family: var(--font-title);
+      font-size: 0.65rem; letter-spacing: 0.22em;
+      color: var(--mint); text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .scan-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700; line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    .scan-hero__title em { font-style: italic; color: var(--gold); }
+    .scan-hero__sub {
+      color: var(--text-secondary); font-size: 1rem;
+      max-width: 440px; margin: 0 auto;
+    }
+
+    /* ── Two Column Layout ── */
+    .scan-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 60px;
+    }
+
+    /* ── Panels ── */
+    .scan-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      transition: border-color 0.4s;
+    }
+    .scan-panel:hover { border-color: var(--border-md); }
+
+    .scan-panel__title {
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    /* ── Camera Frame ── */
+    .cam-frame-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    #cameraFeed {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    /* ── Scan Buttons ── */
+    .scan-btns {
+      display: flex; gap: 12px;
+      justify-content: center; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .btn-start {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 999px;
+      border: 1.5px solid var(--border-md);
+      color: var(--text-secondary); font-size: 0.88rem;
+      font-family: var(--font-body);
+      transition: all 0.3s; cursor: pointer;
+      background: transparent;
+    }
+    .btn-start:hover {
+      border-color: var(--border-gold);
+      color: var(--text-primary);
+    }
+    .btn-scan {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--moss), var(--sage));
+      color: #fff; font-size: 0.88rem;
+      font-family: var(--font-body); font-weight: 500;
+      box-shadow: 0 4px 20px rgba(45,107,64,0.4);
+      transition: all 0.3s; cursor: pointer;
+      border: none;
+    }
+    .btn-scan:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(45,107,64,0.5); }
+    .btn-scan:disabled { opacity: 0.4; pointer-events: none; }
+
+    /* ── Status ── */
+    .scan-status {
+      padding: 12px 20px; border-radius: 12px;
+      font-size: 0.85rem; min-height: 46px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; transition: all 0.3s;
+      color: var(--text-muted);
+    }
+    .scan-status--active   { background:rgba(74,158,99,0.1);  color:var(--mint);  border:1px solid rgba(74,158,99,0.25); }
+    .scan-status--scanning { background:rgba(212,168,67,0.1); color:var(--gold);  border:1px solid rgba(212,168,67,0.25); animation:scanBlink 1s ease infinite; }
+    .scan-status--success  { background:rgba(39,174,96,0.1);  color:#2ecc71;      border:1px solid rgba(39,174,96,0.25); }
+    .scan-status--error    { background:rgba(192,57,43,0.1);  color:#e74c3c;      border:1px solid rgba(192,57,43,0.25); }
+
+    /* ── Upload Area ── */
+    .upload-area {
+      border: 2px dashed var(--border-md);
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s;
+      margin-bottom: 24px;
+    }
+    .upload-area:hover {
+      border-color: var(--sage);
+      background: rgba(74,158,99,0.04);
+    }
+    .upload-area__icon { font-size: 3rem; margin-bottom: 14px; }
+    .upload-area__title {
+      color: var(--text-primary); font-weight: 500;
+      margin-bottom: 6px; font-size: 1rem;
+    }
+    .upload-area__sub { color: var(--text-muted); font-size: 0.8rem; }
+
+    /* ── Result Panel ── */
+    #resultPanel {
+      opacity: 0; transform: translateY(16px);
+      transition: all 0.5s var(--ease-out);
+    }
+    #resultPanel.visible { opacity: 1; transform: translateY(0); }
+    .result-label {
+      font-family: var(--font-display);
+      font-size: 1.2rem; color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    /* ── Tips ── */
+    .tips-section { margin-top: 20px; }
+    .tips-title {
+      font-family: var(--font-title);
+      font-size: 0.68rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+    }
+    .tips-title::before { content:''; display:inline-block; width:20px; height:1px; background:var(--sage); }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .tip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      transition: border-color 0.3s;
+    }
+    .tip:hover { border-color: var(--border-md); }
+    .tip__icon { font-size: 1.4rem; margin-bottom: 8px; }
+
+    /* ── Responsive ── */
+    @media(max-width: 768px) {
+      .scan-layout { grid-template-columns: 1fr; }
+      .tips-grid   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="orb orb--1"></div>
+  <div class="orb orb--2"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar__container">
+      <a href="../index.html" class="navbar__brand">
+        <div class="navbar__brand-icon">
+          <span>🌿</span>
+          <div class="navbar__brand-ring"></div>
+        </div>
+        <div class="navbar__brand-text">
+          <span class="navbar__brand-main">VirtualHub</span>
+          <span class="navbar__brand-sub">Medicinal Plants</span>
+        </div>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="../index.html" class="navbar__link"><span>Home</span></a></li>
+        <li><a href="search.html"   class="navbar__link"><span>Explore</span></a></li>
+        <li><a href="scan.html"     class="navbar__link active"><span>Identify</span></a></li>
+        <li><a href="recipes.html"  class="navbar__link"><span>Remedies</span></a></li>
+      </ul>
+      <div class="navbar__actions">
+        <a href="scan.html" class="btn-scan-nav">
+          <span class="btn-scan-nav__dot"></span>
+          Scan Plant
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="scan-page">
+
+    <!-- HERO -->
+    <div class="scan-hero">
+      <div class="section-container">
+        <div class="scan-hero__eyebrow" data-reveal>
+          <span>📷</span> AI-Powered Scanner
+        </div>
+        <h1 class="scan-hero__title" data-reveal data-reveal-delay="0.1">
+          Identify Any <em>Plant</em>
+        </h1>
+        <p class="scan-hero__sub" data-reveal data-reveal-delay="0.2">
+          Use your camera or upload a photo — AI identifies the plant and reveals all its medicinal properties instantly
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="section-container">
+
+      <!-- Two Column Scanner Layout -->
+      <div class="scan-layout">
+
+        <!-- LEFT: Camera -->
+        <div class="scan-panel" data-reveal>
+          <div class="scan-panel__title">
+            <span>📷</span> Live Camera Scan
+          </div>
+
+          <div class="cam-frame-wrap">
+            <div class="scan-frame">
+              <video id="cameraFeed" autoplay muted playsinline></video>
+              <div class="scan-line"></div>
+              <div class="scan-corner scan-corner--tl"></div>
+              <div class="scan-corner scan-corner--tr"></div>
+              <div class="scan-corner scan-corner--bl"></div>
+              <div class="scan-corner scan-corner--br"></div>
+            </div>
+          </div>
+
+          <canvas id="captureCanvas" style="display:none"></canvas>
+
+          <div class="scan-btns">
+            <button id="startCamBtn" class="btn-start">▶ Start Camera</button>
+            <button id="scanBtn" class="btn-scan" disabled>🔍 Scan Now</button>
+          </div>
+
+          <div id="scanStatus" class="scan-status">
+            Press "Start Camera" to begin
+          </div>
+        </div>
+
+        <!-- RIGHT: Upload + Result -->
+        <div data-reveal data-reveal-delay="0.15">
+
+          <!-- Upload Panel -->
+          <div class="scan-panel" style="margin-bottom: 24px;">
+            <div class="scan-panel__title">
+              <span>🖼️</span> Upload an Image
+            </div>
+            <div class="upload-area" id="uploadBtn">
+              <div class="upload-area__icon">📁</div>
+              <div class="upload-area__title">Click to upload or drag & drop</div>
+              <div class="upload-area__sub">Supports JPG, PNG, WEBP — Max 10MB</div>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" style="display:none">
+          </div>
+
+          <!-- Result -->
+          <div id="resultPanel">
+            <div class="result-label">🌿 Identified Plant</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="tips-section" data-reveal>
+        <div class="tips-title">Tips for Best Results</div>
+        <div class="tips-grid">
+          <div class="tip">
+            <div class="tip__icon">☀️</div>
+            Good natural lighting gives better identification accuracy
+          </div>
+          <div class="tip">
+            <div class="tip__icon">🌿</div>
+            Focus on a single leaf, flower or stem — avoid clutter
+          </div>
+          <div class="tip">
+            <div class="tip__icon">📐</div>
+            Keep the plant centered, sharp and well-lit in frame
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid var(--border);padding:40px 0;background:var(--ink);margin-top:60px">
+    <div class="section-container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:1.4rem">🌿</span>
+        <div>
+          <div style="font-family:var(--font-title);font-size:0.95rem;letter-spacing:0.08em">Virtual Hub</div>
+          <div style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase">for Medicinal Plants</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:32px">
+        <a href="../index.html" style="font-size:0.85rem;color:var(--text-muted)">Home</a>
+        <a href="search.html"  style="font-size:0.85rem;color:var(--text-muted)">Explore</a>
+        <a href="recipes.html" style="font-size:0.85rem;color:var(--text-muted)">Remedies</a>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted)">© 2025 VirtualHub. Educational use only.</div>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/scan.js"></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remedies — Virtual Hub for Medicinal Plants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    /* ── Hero ── */
+    .recipes-hero {
+      padding: 140px 0 60px;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(26,61,36,0.35), transparent 70%);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 60px;
+    }
+    .recipes-hero__eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 18px; border-radius: 999px;
+      background: rgba(74,158,99,0.1);
+      border: 1px solid rgba(74,158,99,0.25);
+      font-family: var(--font-title);
+      font-size: 0.65rem; letter-spacing: 0.22em;
+      color: var(--mint); text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .recipes-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700; line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .recipes-hero__title em { font-style: italic; color: var(--gold); }
+    .recipes-hero__sub {
+      color: var(--text-secondary); font-size: 1rem;
+      max-width: 460px; margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ── Info Box ── */
+    .recipes-info {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 56px 48px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .recipes-info__icon { font-size: 3.5rem; margin-bottom: 20px; }
+    .recipes-info__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 14px;
+    }
+    .recipes-info__desc {
+      color: var(--text-secondary); font-size: 0.95rem;
+      max-width: 480px; margin: 0 auto 32px;
+      line-height: 1.8;
+    }
+    .recipes-info__desc strong { color: var(--gold); }
+    .btn-browse {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 40px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--moss), var(--sage));
+      color: #fff; font-size: 0.92rem; font-weight: 500;
+      box-shadow: 0 6px 24px rgba(45,107,64,0.4);
+      transition: all 0.3s;
+    }
+    .btn-browse:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(45,107,64,0.5);
+    }
+
+    /* ── Recipe Cards ── */
+    .recipe-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .recipe-preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.4s;
+      cursor: pointer;
+    }
+    .recipe-preview-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-md);
+      box-shadow: var(--shadow-md), var(--glow-green);
+    }
+    .recipe-preview-card--gold {
+      border-color: var(--border-gold);
+    }
+    .recipe-preview-card--gold:hover {
+      box-shadow: var(--shadow-md), var(--glow-gold);
+    }
+    .recipe-preview-card__icon { font-size: 2.8rem; margin-bottom: 16px; }
+    .recipe-preview-card__name {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 600;
+      margin-bottom: 8px; color: var(--text-primary);
+    }
+    .recipe-preview-card__desc {
+      color: var(--text-muted); font-size: 0.85rem;
+      line-height: 1.6; margin-bottom: 24px;
+    }
+    .recipe-preview-card__link {
+      font-size: 0.82rem; color: var(--sage);
+      border-bottom: 1px solid rgba(74,158,99,0.3);
+      padding-bottom: 2px;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .recipe-preview-card--gold .recipe-preview-card__link {
+      color: var(--gold);
+      border-bottom-color: rgba(212,168,67,0.3);
+    }
+    .recipe-preview-card:hover .recipe-preview-card__link {
+      color: var(--mint);
+      border-bottom-color: var(--mint);
+    }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      background: rgba(180,50,30,0.07);
+      border: 1px solid rgba(180,50,30,0.18);
+      border-radius: 14px;
+      padding: 18px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-bottom: 60px;
+      line-height: 1.7;
+    }
+    .disclaimer strong { color: #e05a45; }
+
+    @media(max-width: 768px) {
+      .recipe-cards-grid { grid-template-columns: 1fr; }
+      .recipes-info { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="orb orb--1"></div>
+  <div class="orb orb--2"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar__container">
+      <a href="../index.html" class="navbar__brand">
+        <div class="navbar__brand-icon">
+          <span>🌿</span>
+          <div class="navbar__brand-ring"></div>
+        </div>
+        <div class="navbar__brand-text">
+          <span class="navbar__brand-main">VirtualHub</span>
+          <span class="navbar__brand-sub">Medicinal Plants</span>
+        </div>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="../index.html" class="navbar__link"><span>Home</span></a></li>
+        <li><a href="search.html"   class="navbar__link"><span>Explore</span></a></li>
+        <li><a href="scan.html"     class="navbar__link"><span>Identify</span></a></li>
+        <li><a href="recipes.html"  class="navbar__link active"><span>Remedies</span></a></li>
+      </ul>
+      <div class="navbar__actions">
+        <a href="scan.html" class="btn-scan-nav">
+          <span class="btn-scan-nav__dot"></span>
+          Scan Plant
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="recipes-hero">
+    <div class="section-container">
+      <div class="recipes-hero__eyebrow" data-reveal>
+        <span>🍵</span> Homemade Remedies
+      </div>
+      <h1 class="recipes-hero__title" data-reveal data-reveal-delay="0.1">
+        Ancient <em>Recipes,</em><br>Modern Healing
+      </h1>
+      <p class="recipes-hero__sub" data-reveal data-reveal-delay="0.2">
+        Traditional plant-based remedies passed down through generations.<br>
+        Always consult a healthcare professional before use.
+      </p>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="section-container">
+
+    <!-- Info Box -->
+    <div class="recipes-info" data-reveal>
+      <div class="recipes-info__icon">🌿</div>
+      <h2 class="recipes-info__title">Recipes Live Inside Plant Profiles</h2>
+      <p class="recipes-info__desc">
+        Browse any plant and open the
+        <strong>Recipes tab</strong>
+        to find step-by-step homemade remedies with full ingredients, preparation steps, dosage and warnings.
+      </p>
+      <a href="search.html" class="btn-browse">Browse All Plants →</a>
+    </div>
+
+    <!-- Recipe Preview Cards -->
+    <div class="recipe-cards-grid">
+
+      <div class="recipe-preview-card" data-reveal data-reveal-delay="0.1">
+        <div class="recipe-preview-card__icon">🌿</div>
+        <div class="recipe-preview-card__name">Tulsi Kadha</div>
+        <div class="recipe-preview-card__desc">
+          Immunity-boosting herbal tea for cold, cough and fever. Made with fresh tulsi leaves, ginger and honey.
+        </div>
+        <a href="search.html" class="recipe-preview-card__link">View Recipe →</a>
+      </div>
+
+      <div class="recipe-preview-card recipe-preview-card--gold" data-reveal data-reveal-delay="0.2">
+        <div class="recipe-preview-card__icon">🌼</div>
+        <div class="recipe-preview-card__name">Golden Milk</div>
+        <div class="recipe-preview-card__desc">
+          Turmeric anti-inflammatory night tonic. Warm milk with curcumin, black pepper and honey for deep healing.
+        </div>
+        <a href="search.html" class="recipe-preview-card__link">View Recipe →</a>
+      </div>
+
+      <div class="recipe-preview-card" data-reveal data-reveal-delay="0.3">
+        <div class="recipe-preview-card__icon">🌙</div>
+        <div class="recipe-preview-card__name">Ashwagandha Tonic</div>
+        <div class="recipe-preview-card__desc">
+          Deep sleep and stress relief night drink. Ashwagandha root powder with warm milk, ghee and nutmeg.
+        </div>
+        <a href="search.html" class="recipe-preview-card__link">View Recipe →</a>
+      </div>
+
+      <div class="recipe-preview-card" data-reveal data-reveal-delay="0.1">
+        <div class="recipe-preview-card__icon">🌱</div>
+        <div class="recipe-preview-card__name">Aloe Vera Juice</div>
+        <div class="recipe-preview-card__desc">
+          Soothing digestive drink for gut health, acid reflux and skin glow. Fresh aloe gel with lemon and honey.
+        </div>
+        <a href="search.html" class="recipe-preview-card__link">View Recipe →</a>
+      </div>
+
+      <div class="recipe-preview-card recipe-preview-card--gold" data-reveal data-reveal-delay="0.2">
+        <div class="recipe-preview-card__icon">🪴</div>
+        <div class="recipe-preview-card__name">Neem Face Pack</div>
+        <div class="recipe-preview-card__desc">
+          Natural acne-clearing face mask using fresh neem leaves, turmeric and rose water for clear glowing skin.
+        </div>
+        <a href="search.html" class="recipe-preview-card__link">View Recipe →</a>
+      </div>
+
+      <div class="recipe-preview-card" data-reveal data-reveal-delay="0.3">
+        <div class="recipe-preview-card__icon">🫚</div>
+        <div class="recipe-preview-card__name">Ginger Honey Tea</div>
+        <div class="recipe-preview-card__desc">
+          Warming digestive tea for nausea, bloating and sore throat. Fresh ginger root with lemon and raw honey.
+        </div>
+        <a href="search.html" class="recipe-preview-card__link">View Recipe →</a>
+      </div>
+
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer" data-reveal>
+      ⚠️ <strong>Disclaimer:</strong> All recipes are for educational purposes only.
+      Always consult a qualified healthcare professional before using any herbal remedy,
+      especially during pregnancy, breastfeeding, or if on medication.
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid var(--border);padding:40px 0;background:var(--ink)">
+    <div class="section-container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:1.4rem">🌿</span>
+        <div>
+          <div style="font-family:var(--font-title);font-size:0.95rem;letter-spacing:0.08em">Virtual Hub</div>
+          <div style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase">for Medicinal Plants</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:32px">
+        <a href="../index.html"  style="font-size:0.85rem;color:var(--text-muted)">Home</a>
+        <a href="search.html"   style="font-size:0.85rem;color:var(--text-muted)">Explore</a>
+        <a href="scan.html"     style="font-size:0.85rem;color:var(--text-muted)">Identify</a>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted)">© 2025 VirtualHub. Educational use only.</div>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

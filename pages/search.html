@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Plants — Virtual Hub for Medicinal Plants</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages/search.css">
+    <style>
+        .search-page {
+            min-height: 100vh;
+            padding-top: 0;
+            background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(26, 61, 36, 0.3), transparent 65%);
+        }
+
+        .search-hero {
+            padding: 140px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26, 61, 36, 0.35), transparent 70%);
+        }
+
+        .search-hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            background: rgba(74, 158, 99, 0.1);
+            border: 1px solid rgba(74, 158, 99, 0.25);
+            font-family: var(--font-title);
+            font-size: 0.65rem;
+            letter-spacing: 0.22em;
+            color: var(--mint);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .search-hero__title {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+
+        .search-hero__title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .search-hero__sub {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 40px;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-hero__bar {
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        .search-body {
+            padding: 0 0 100px;
+        }
+
+        .search-controls {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .results-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0 16px;
+        }
+
+        .results-count {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .results-count strong {
+            color: var(--mint);
+        }
+
+        .results-sort {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .results-sort span {
+            color: var(--gold);
+        }
+
+        .results-grid-wrap {
+            padding-top: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .empty-state__icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .empty-state__title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .empty-state__sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="navbar__container">
+            <a href="../index.html" class="navbar__brand">
+                <div class="navbar__brand-icon">
+                    <span>🌿</span>
+                    <div class="navbar__brand-ring"></div>
+                </div>
+                <div class="navbar__brand-text">
+                    <span class="navbar__brand-main">VirtualHub</span>
+                    <span class="navbar__brand-sub">Medicinal Plants</span>
+                </div>
+            </a>
+            <ul class="navbar__links">
+                <li><a href="../index.html" class="navbar__link"><span>Home</span></a></li>
+                <li><a href="search.html" class="navbar__link active"><span>Explore</span></a></li>
+                <li><a href="scan.html" class="navbar__link"><span>Identify</span></a></li>
+                <li><a href="recipes.html" class="navbar__link"><span>Remedies</span></a></li>
+            </ul>
+            <div class="navbar__actions">
+                <a href="scan.html" class="btn-scan-nav">
+                    <span class="btn-scan-nav__dot"></span>
+                    Scan Plant
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SEARCH HERO -->
+    <div class="search-hero">
+        <div class="section-container">
+            <div class="search-hero__eyebrow" data-reveal>
+                <span>🌿</span> Plant Database
+            </div>
+            <h1 class="search-hero__title" data-reveal data-reveal-delay="0.1">
+                Explore Medicinal <em>Plants</em>
+            </h1>
+            <p class="search-hero__sub" data-reveal data-reveal-delay="0.2">
+                Search by name, scientific name, or health benefit
+            </p>
+            <div class="search-hero__bar" data-reveal data-reveal-delay="0.3">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" class="search-bar__input"
+                        placeholder="e.g. Tulsi, Neem, anti-inflammatory…" autocomplete="off">
+                    <button class="search-bar__btn">🔍</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH BODY -->
+    <div class="search-body">
+        <div class="section-container">
+
+            <!-- Filters -->
+            <div class="search-controls" data-reveal>
+                <div class="filter-pills">
+                    <button class="pill active" data-category="all">All Plants</button>
+                    <button class="pill" data-category="herb">🌿 Herb</button>
+                    <button class="pill" data-category="root">🪨 Root</button>
+                    <button class="pill" data-category="flower">🌸 Flower</button>
+                    <button class="pill" data-category="bark">🌳 Bark</button>
+                    <button class="pill" data-category="fruit">🍋 Fruit</button>
+                </div>
+            </div>
+
+            <!-- Results Header -->
+            <div class="results-info">
+                <div class="results-count" id="searchCount">Loading plants…</div>
+                <div class="results-sort">Sort: <span>Relevance</span></div>
+            </div>
+
+            <!-- Results Grid -->
+            <div class="results-grid-wrap">
+                <div class="grid-4" id="resultsGrid"></div>
+                <div id="emptyState" style="display:none" class="empty-state">
+                    <div class="empty-state__icon">🔍</div>
+                    <h3 class="empty-state__title">No plants found</h3>
+                    <p class="empty-state__sub">Try a different keyword or clear the filters</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="border-top:1px solid var(--border);padding:40px 0;background:var(--ink)">
+        <div class="section-container"
+            style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+            <div style="display:flex;align-items:center;gap:12px">
+                <span style="font-size:1.4rem">🌿</span>
+                <div>
+                    <div style="font-family:var(--font-title);font-size:0.95rem;letter-spacing:0.08em">Virtual Hub</div>
+                    <div style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase">
+                        for Medicinal Plants</div>
+                </div>
+            </div>
+            <div style="display:flex;gap:32px">
+                <a href="../index.html" style="font-size:0.85rem;color:var(--text-muted);transition:color 0.2s"
+                    onmouseover="this.style.color='var(--mint)'"
+                    onmouseout="this.style.color='var(--text-muted)'">Home</a>
+                <a href="scan.html" style="font-size:0.85rem;color:var(--text-muted);transition:color 0.2s"
+                    onmouseover="this.style.color='var(--mint)'"
+                    onmouseout="this.style.color='var(--text-muted)'">Identify</a>
+                <a href="recipes.html" style="font-size:0.85rem;color:var(--text-muted);transition:color 0.2s"
+                    onmouseover="this.style.color='var(--mint)'"
+                    onmouseout="this.style.color='var(--text-muted)'">Remedies</a>
+            </div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">© 2025 VirtualHub. Educational use only.</div>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/search.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Detail — Medicinal Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/detail.css">
+</head>
+<body>
+
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <div class="navbar__logo-icon">🌿</div>Medicinal<span>Hub</span>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="../index.html" class="navbar__link">Home</a></li>
+        <li><a href="search.html" class="navbar__link">Search</a></li>
+        <li><a href="scan.html" class="navbar__link">Scan</a></li>
+        <li><a href="recipes.html" class="navbar__link">Recipes</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="detail-hero">
+    <img id="heroImg" class="detail-hero__img" src="../assets/images/placeholder.jpg" alt="Plant">
+    <div class="detail-hero__overlay"></div>
+    <div class="container detail-hero__content">
+      <div style="margin-bottom:10px">
+        <a href="search.html" style="color:var(--muted);font-size:0.85rem">← Back to Search</a>
+      </div>
+      <div id="plantCategory" class="hero__eyebrow"
+        style="display:inline-flex;margin-bottom:12px;font-size:0.7rem">Plant</div>
+      <h1 id="plantName" class="detail-hero__name">Loading…</h1>
+      <p  id="plantSci"  class="detail-hero__sci"></p>
+    </div>
+  </section>
+
+  <div class="detail-tabs">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="uses">Uses</button>
+        <button class="tab-btn" data-tab="side-effects">Side Effects</button>
+        <button class="tab-btn" data-tab="recipes">Recipes 🍵</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="container">
+      <div id="panel-overview" class="tab-panel active detail-panel">
+        <div class="loader">
+          <div class="loader__dot"></div>
+          <div class="loader__dot"></div>
+          <div class="loader__dot"></div>
+        </div>
+      </div>
+      <div id="panel-uses"         class="tab-panel detail-panel"></div>
+      <div id="panel-side-effects" class="tab-panel detail-panel"></div>
+      <div id="panel-recipes"      class="tab-panel detail-panel"></div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/plantDetail.js"></script>
+</body>
+</html>

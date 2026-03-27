@@ -1,0 +1,10 @@
+.search-page { min-height:100vh; padding-top:120px; background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(26,61,36,0.3),transparent 65%); }
+.search-page__header { text-align:center; padding-bottom:var(--s8); }
+.search-page__bar { max-width:660px; margin:0 auto var(--s5); }
+.search-filters { padding:var(--s5) 0; border-bottom:1px solid var(--border); }
+.search-results-header { padding:var(--s5) 0; display:flex; align-items:center; justify-content:space-between; }
+.search-count strong { color:var(--mint); }
+.results-grid { padding:var(--s4) 0 var(--s10); }
+.empty-state { text-align:center; padding:var(--s10) 0; }
+.empty-state__icon  { font-size:4rem; margin-bottom:var(--s4); opacity:0.4; }
+.empty-state__title { color:var(--text-muted); font-family:var(--font-display); }

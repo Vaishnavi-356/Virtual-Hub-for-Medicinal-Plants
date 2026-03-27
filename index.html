@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Hub for Medicinal Plants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__leaf">🌿</div>
+      <div class="preloader__bar"><div class="preloader__fill"></div></div>
+      <div class="preloader__text">Virtual Hub for Medicinal Plants</div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <div class="orb orb--1"></div>
+  <div class="orb orb--2"></div>
+  <div class="orb orb--3"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="navbar__container">
+      <a href="index.html" class="navbar__brand">
+        <div class="navbar__brand-icon">
+          <span>🌿</span>
+          <div class="navbar__brand-ring"></div>
+        </div>
+        <div class="navbar__brand-text">
+          <span class="navbar__brand-main">VirtualHub</span>
+          <span class="navbar__brand-sub">Medicinal Plants</span>
+        </div>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="index.html" class="navbar__link active"><span>Home</span></a></li>
+        <li><a href="pages/search.html" class="navbar__link"><span>Explore</span></a></li>
+        <li><a href="pages/scan.html" class="navbar__link"><span>Identify</span></a></li>
+        <li><a href="pages/recipes.html" class="navbar__link"><span>Remedies</span></a></li>
+      </ul>
+      <div class="navbar__actions">
+        <a href="pages/scan.html" class="btn-scan-nav">
+          <span class="btn-scan-nav__dot"></span>
+          Scan Plant
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero__canvas" id="heroCanvas"></div>
+    <div class="hero__grid"></div>
+    <div class="hero__container">
+      <div class="hero__left">
+        <div class="hero__tag" data-reveal>
+          <span class="hero__tag-dot"></span>
+          Nature's Intelligence, Digitized
+        </div>
+        <h1 class="hero__title" data-reveal data-reveal-delay="0.2">
+          <span class="hero__title-line">Virtual Hub</span>
+          <span class="hero__title-line hero__title-line--italic">for Medicinal</span>
+          <span class="hero__title-line hero__title-line--outline">Plants</span>
+        </h1>
+        <p class="hero__desc" data-reveal data-reveal-delay="0.4">
+          Discover the ancient science of plant medicine. Search, scan, and unlock the healing secrets of 500+ medicinal plants with AI-powered identification.
+        </p>
+        <div class="hero__actions" data-reveal data-reveal-delay="0.6">
+          <a href="pages/search.html" class="btn-hero-primary">
+            <span>Explore Plants</span>
+            <div class="btn-hero-primary__arrow">→</div>
+          </a>
+          <a href="pages/scan.html" class="btn-hero-secondary">
+            <div class="btn-hero-secondary__icon">📷</div>
+            <span>Scan & Identify</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero__right" data-reveal data-reveal-delay="0.3">
+        <div class="hero__visual">
+          <div class="hero__visual-ring hero__visual-ring--1"></div>
+          <div class="hero__visual-ring hero__visual-ring--2"></div>
+          <div class="hero__visual-ring hero__visual-ring--3"></div>
+          <div class="hero__visual-center">
+            <div class="hero__visual-emoji">🌿</div>
+            <div class="hero__visual-glow"></div>
+          </div>
+          <div class="hero__visual-orbit">
+            <div class="hero__visual-dot" style="--i:0">🌱</div>
+            <div class="hero__visual-dot" style="--i:1">🍃</div>
+            <div class="hero__visual-dot" style="--i:2">🌺</div>
+            <div class="hero__visual-dot" style="--i:3">🍀</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll-hint">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>🌿 Tulsi</span><span>✦</span>
+      <span>🌼 Neem</span><span>✦</span>
+      <span>🌺 Ashwagandha</span><span>✦</span>
+      <span>🍃 Aloe Vera</span><span>✦</span>
+      <span>🌱 Turmeric</span><span>✦</span>
+      <span>🌾 Ginger</span><span>✦</span>
+      <span>🍀 Brahmi</span><span>✦</span>
+      <span>🌻 Shatavari</span><span>✦</span>
+      <span>🌿 Triphala</span><span>✦</span>
+      <span>🌼 Amla</span><span>✦</span>
+      <span>🌺 Moringa</span><span>✦</span>
+      <span>🍃 Tulsi</span><span>✦</span>
+      <span>🌱 Neem</span><span>✦</span>
+      <span>🌾 Ashwagandha</span><span>✦</span>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="section-container">
+      <div class="section-label" data-reveal>How It Works</div>
+      <h2 class="section-title" data-reveal data-reveal-delay="0.1">
+        Three Powerful Ways<br><em>to Discover Plants</em>
+      </h2>
+      <div class="features__grid">
+        <div class="feature-card" data-reveal data-reveal-delay="0.1">
+          <div class="feature-card__num">01</div>
+          <div class="feature-card__icon-wrap"><div class="feature-card__icon">🔍</div></div>
+          <h3 class="feature-card__title">Search by Name</h3>
+          <p class="feature-card__desc">Type any common or scientific name. Instant results with full medicinal profiles, uses, and side effects.</p>
+          <a href="pages/search.html" class="feature-card__link">Search Now <span>→</span></a>
+          <div class="feature-card__bg"></div>
+        </div>
+        <div class="feature-card feature-card--gold" data-reveal data-reveal-delay="0.2">
+          <div class="feature-card__num">02</div>
+          <div class="feature-card__icon-wrap"><div class="feature-card__icon">🖼️</div></div>
+          <h3 class="feature-card__title">Upload Image</h3>
+          <p class="feature-card__desc">Upload any plant photo and our AI instantly identifies it, revealing its complete medicinal properties.</p>
+          <a href="pages/scan.html" class="feature-card__link">Upload Photo <span>→</span></a>
+          <div class="feature-card__bg"></div>
+        </div>
+        <div class="feature-card" data-reveal data-reveal-delay="0.3">
+          <div class="feature-card__num">03</div>
+          <div class="feature-card__icon-wrap"><div class="feature-card__icon">📷</div></div>
+          <h3 class="feature-card__title">Live Camera Scan</h3>
+          <p class="feature-card__desc">Point your camera at any plant in real time. AI identifies it in seconds with full plant profile.</p>
+          <a href="pages/scan.html" class="feature-card__link">Open Scanner <span>→</span></a>
+          <div class="feature-card__bg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase">
+    <div class="section-container">
+      <div class="showcase__header">
+        <div>
+          <div class="section-label" data-reveal>Featured Collection</div>
+          <h2 class="section-title" data-reveal data-reveal-delay="0.1">
+            Nature's Most Powerful<br><em>Healing Plants</em>
+          </h2>
+        </div>
+        <a href="pages/search.html" class="showcase__view-all" data-reveal>View All Plants →</a>
+      </div>
+      <div class="showcase__grid">
+        <div class="plant-showcase-card" data-reveal data-reveal-delay="0.1">
+          <div class="plant-showcase-card__img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Ocimum_tenuiflorum3.jpg/400px-Ocimum_tenuiflorum3.jpg" alt="Tulsi" class="plant-showcase-card__img">
+            <div class="plant-showcase-card__overlay"></div>
+            <span class="plant-showcase-card__cat">Herb</span>
+          </div>
+          <div class="plant-showcase-card__body">
+            <div class="plant-showcase-card__name">Tulsi</div>
+            <div class="plant-showcase-card__sci">Ocimum tenuiflorum</div>
+            <div class="plant-showcase-card__tags"><span>Immunity</span><span>Respiratory</span><span>Adaptogen</span></div>
+          </div>
+        </div>
+        <div class="plant-showcase-card" data-reveal data-reveal-delay="0.2">
+          <div class="plant-showcase-card__img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Curcuma_longa_roots.jpg/400px-Curcuma_longa_roots.jpg" alt="Turmeric" class="plant-showcase-card__img">
+            <div class="plant-showcase-card__overlay"></div>
+            <span class="plant-showcase-card__cat">Root</span>
+          </div>
+          <div class="plant-showcase-card__body">
+            <div class="plant-showcase-card__name">Turmeric</div>
+            <div class="plant-showcase-card__sci">Curcuma longa</div>
+            <div class="plant-showcase-card__tags"><span>Anti-inflammatory</span><span>Antioxidant</span></div>
+          </div>
+        </div>
+        <div class="plant-showcase-card" data-reveal data-reveal-delay="0.3">
+          <div class="plant-showcase-card__img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Aloe_vera_flower_inset.png/400px-Aloe_vera_flower_inset.png" alt="Aloe Vera" class="plant-showcase-card__img">
+            <div class="plant-showcase-card__overlay"></div>
+            <span class="plant-showcase-card__cat">Herb</span>
+          </div>
+          <div class="plant-showcase-card__body">
+            <div class="plant-showcase-card__name">Aloe Vera</div>
+            <div class="plant-showcase-card__sci">Aloe barbadensis</div>
+            <div class="plant-showcase-card__tags"><span>Skin</span><span>Digestion</span><span>Healing</span></div>
+          </div>
+        </div>
+        <div class="plant-showcase-card" data-reveal data-reveal-delay="0.4">
+          <div class="plant-showcase-card__img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Withania_somnifera.jpg/400px-Withania_somnifera.jpg" alt="Ashwagandha" class="plant-showcase-card__img">
+            <div class="plant-showcase-card__overlay"></div>
+            <span class="plant-showcase-card__cat">Root</span>
+          </div>
+          <div class="plant-showcase-card__body">
+            <div class="plant-showcase-card__name">Ashwagandha</div>
+            <div class="plant-showcase-card__sci">Withania somnifera</div>
+            <div class="plant-showcase-card__tags"><span>Stress</span><span>Sleep</span><span>Energy</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-band__inner">
+      <div class="cta-band__content" data-reveal>
+        <div class="section-label">AI-Powered</div>
+        <h2>Point. Scan. <em>Discover.</em></h2>
+        <p>Use your camera to identify any medicinal plant instantly. Get its name, uses, side effects and homemade recipes in seconds.</p>
+        <a href="pages/scan.html" class="btn-cta">
+          <span>Try Live Scanner</span>
+          <div class="btn-cta__pulse"></div>
+        </a>
+      </div>
+      <div class="cta-band__visual" data-reveal data-reveal-delay="0.2">
+        <div class="cta-band__phone">
+          <div class="cta-band__scan-frame">
+            <div class="cta-band__scan-line"></div>
+            <div class="cta-band__corner cta-band__corner--tl"></div>
+            <div class="cta-band__corner cta-band__corner--tr"></div>
+            <div class="cta-band__corner cta-band__corner--bl"></div>
+            <div class="cta-band__corner cta-band__corner--br"></div>
+            <div class="cta-band__scan-emoji">🌿</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="footer__brand-icon">🌿</div>
+        <div>
+          <div class="footer__brand-name">Virtual Hub</div>
+          <div class="footer__brand-tagline">for Medicinal Plants</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="pages/search.html">Explore</a>
+        <a href="pages/scan.html">Identify</a>
+        <a href="pages/recipes.html">Remedies</a>
+      </div>
+      <div class="footer__copy">© 2025 VirtualHub. For educational use only.</div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
